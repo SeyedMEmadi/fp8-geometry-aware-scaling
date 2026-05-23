@@ -1,0 +1,22 @@
+# Tested with Python 3.11 on CUDA 12.x (H100 / H200 / B200).
+# The transformers pin is important: newer transformers requires a torch
+# version that is not always available in the RunPod base image.
+
+torch>=2.4
+transformers==4.46.3
+accelerate
+sentencepiece
+protobuf
+datasets
+huggingface_hub
+hf_transfer
+
+# Required for the MMLU fine-tuning script on memory-constrained GPUs.
+# PagedAdamW8bit reduces optimizer state from ~104 GB (fp32 AdamW) to ~26 GB
+# for a 13B model, which is necessary to fit on a 141 GB H200 NVL.
+bitsandbytes
+
+# Optional: real FP8 on H100 / H200 via NVIDIA Transformer Engine.
+# If absent, the scripts fall back to simulated FP8 and run on any CUDA GPU.
+# Install with the pip extras matching your CUDA version, e.g.
+#   pip install transformer_engine[pytorch]

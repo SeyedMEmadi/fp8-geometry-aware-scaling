@@ -1,0 +1,139 @@
+{
+  "model": "meta-llama/Llama-2-13b-hf",
+  "num_layers": 40,
+  "num_heads": 40,
+  "hidden_size": 5120,
+  "head_dim": 128,
+  "num_kv_heads": 40,
+  "alpha": 0.03,
+  "eta_fp8": 0.8,
+  "n_iter": 1,
+  "ema_decay": 0.0,
+  "use_te": true,
+  "device": "NVIDIA H200 NVL",
+  "spectral_norms": {
+    "layer_sigmas": [
+      463.47509765625,
+      266.4761962890625,
+      233.5465545654297,
+      284.1600036621094,
+      181.6643829345703,
+      163.0351104736328,
+      145.46270751953125,
+      154.6320343017578,
+      161.58145141601562,
+      149.3916778564453,
+      146.56613159179688,
+      156.66744995117188,
+      150.56509399414062,
+      134.44007873535156,
+      148.62509155273438,
+      163.9612579345703,
+      174.4478302001953,
+      191.43922424316406,
+      196.0313720703125,
+      188.81605529785156,
+      209.74716186523438,
+      207.82618713378906,
+      203.76515197753906,
+      197.33935546875,
+      199.8703155517578,
+      188.4440460205078,
+      196.8565216064453,
+      178.00543212890625,
+      182.98916625976562,
+      185.13499450683594,
+      173.22247314453125,
+      203.40699768066406,
+      197.18043518066406,
+      220.80592346191406,
+      209.77450561523438,
+      221.61788940429688,
+      223.3133087158203,
+      212.53453063964844,
+      213.60369873046875,
+      254.88760375976562
+    ],
+    "overall_max": 463.47509765625,
+    "overall_avg": 198.38276252746581,
+    "max_layer": 0
+  },
+  "huggingface": {
+    "delayed": {
+      "overflow_layers": 40,
+      "total_layers": 40,
+      "total_overflows": 40,
+      "max_scaled_logit": 5600.0,
+      "max_actual_logit": 15.625,
+      "max_scale": 0.0027901786379516125
+    },
+    "spectral": {
+      "overflow_layers": 0,
+      "total_layers": 40,
+      "total_overflows": 0,
+      "max_scaled_logit": 2.530000686645508,
+      "max_actual_logit": 15.625,
+      "max_scale": 17.556772232055664
+    }
+  },
+  "overhead": {
+    "delayed": {
+      "mean_ms": 96.24215620569885,
+      "std_ms": 0.17940177205169547
+    },
+    "spectral": {
+      "mean_ms": 98.05208165198565,
+      "std_ms": 0.40841747184880983
+    },
+    "overhead_pct": 1.8805952792853422
+  },
+  "bound_quality": {
+    "median": 206.18955564196833,
+    "p10": 114.05120009934973,
+    "p90": 253.3713034539474,
+    "min": 57.53782898382092,
+    "all_safe": true
+  },
+  "checkpoint_resume": {
+    "delayed": {
+      "pre_resume_scale": 0.04272460937499999,
+      "post_resume_scale": 0.04534040178571428,
+      "max_scaled_post_resume": 13529.599609375,
+      "overflow_steps": 1,
+      "total_steps": 10,
+      "total_overflows": 40,
+      "safe": false
+    },
+    "spectral": {
+      "pre_resume_scale": 17.556772232055664,
+      "post_resume_scale": 17.556772232055664,
+      "max_scaled_post_resume": 7.554253101348877,
+      "overflow_steps": 0,
+      "total_steps": 10,
+      "total_overflows": 0,
+      "safe": true
+    }
+  },
+  "lr_transition": {
+    "delayed": {
+      "pre_spike_scale": 0.04673549107142857,
+      "post_spike_scale": 0.18136160714285712,
+      "scale_change_factor": 3.880597014925373,
+      "max_scaled_post_spike": 1385.54638671875,
+      "overflow_steps": 3,
+      "total_steps": 10,
+      "total_overflows": 26,
+      "safe": false
+    },
+    "spectral": {
+      "pre_spike_scale": 17.556772232055664,
+      "post_spike_scale": 70.22708892822266,
+      "scale_change_factor": 4.0,
+      "max_scaled_post_spike": 4.616487979888916,
+      "overflow_steps": 0,
+      "total_steps": 10,
+      "total_overflows": 0,
+      "safe": true
+    }
+  }
+}
